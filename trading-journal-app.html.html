@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دفتر معاملات روزانه</title>
+<meta name="claude:search" content="Persian right-to-left trading journal app with a monthly calendar. Each day holds up to ten chart screenshots from the phone gallery plus one photo of the filled paper journal page. Similar to a photo diary or trade log; images are stored privately in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="دفتر معاملات">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--card:#fff;--ink:#0f2a3d;--mute:#6b7f8e;--line:#d3dde5;--acc:#0f6b8c;--acc2:#fff;--gold:#c8922a;--ok:#1f8a5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1721;--card:#13283a;--ink:#e6eef4;--mute:#8aa0b0;--line:#25405a;--acc:#4cb3d6;--acc2:#06202c;--gold:#e3b04f;--ok:#4cc790}}
+:root[data-theme="dark"]{--bg:#0b1721;--card:#13283a;--ink:#e6eef4;--mute:#8aa0b0;--line:#25405a;--acc:#4cb3d6;--acc2:#06202c;--gold:#e3b04f;--ok:#4cc790}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"DejaVu Sans",sans-serif;font-size:15px}
+#app{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{text-align:center;margin-bottom:12px}
+.top small{display:block;color:var(--mute);font-size:12px}
+.top h1{margin:2px 0 0;font-size:21px;font-weight:800}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.bar h2{margin:0;font-size:18px;font-weight:800;flex:1;text-align:center}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.pill{padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wd{text-align:center;color:var(--mute);font-size:12px;padding:4px 0}
+.d{aspect-ratio:1/1.12;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:600;padding:0}
+.d.e{visibility:hidden}
+.d.t{border:2px solid var(--acc)}
+.d.has{background:var(--card);border-color:var(--acc)}
+.d.has{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+html{-webkit-text-size-adjust:100%}button{-webkit-appearance:none;appearance:none}
+.d i{font-style:normal;font-size:10px;color:var(--mute);font-weight:400;min-height:13px}
+.d b.j{color:var(--gold);font-size:11px}
+.sum{margin:14px 2px;color:var(--mute);font-size:13px;text-align:center}
+.sec{margin:16px 2px 8px;font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{position:relative;aspect-ratio:4/3;border-radius:14px;border:1.5px dashed var(--line);background:var(--card);overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .n{position:absolute;top:6px;right:6px;min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.tile .pl{font-size:30px;line-height:1}
+.tile.f{border-style:solid;border-color:var(--ok)}
+.jt{aspect-ratio:3/2;grid-column:1/-1;border-color:var(--gold)}
+.jt.f{border-color:var(--gold)}
+.jt span{display:block;text-align:center;font-size:13px;line-height:1.9}
+.ov{position:fixed;inset:0;background:rgba(5,12,18,.94);z-index:9;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.ov .im{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:10px}
+.ov img{max-width:none;width:100%;height:auto;border-radius:8px}
+.ov .acts{display:flex;gap:8px;padding:12px;background:#0b1721}
+.ov .acts button{flex:1;padding:12px;border-radius:12px;border:1px solid #2c4a62;background:#13283a;color:#e6eef4}
+.ov .acts .dng{border-color:#b4473f;color:#ff9a90}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;z-index:20;max-width:90%;text-align:center}
+.note{color:var(--mute);font-size:12px;text-align:center;margin-top:22px;line-height:1.9}
+
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}.tabs .on{background:var(--acc);color:var(--acc2);border-color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.cd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.cd small{display:block;color:var(--mute);font-size:12px}.cd b{font-size:18px;display:block;direction:ltr;text-align:right}
+.bd{position:absolute;bottom:6px;left:6px;padding:2px 9px;border-radius:8px;font-size:12px;font-weight:700;color:#fff}.bd.w{background:var(--ok)}.bd.l{background:#d5483f}
+.ov .acts{flex-wrap:wrap}.ov .acts button{min-width:30%}.form{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#0b1721;color:#e6eef4}.form label,.form2 label{font-size:12px;display:block}.form select{width:100%;padding:10px;border-radius:10px;border:1px solid #2c4a62;background:#13283a;color:#fff;font:inherit;font-size:16px}.form .fw{grid-column:1/-1}
+.form input,.si{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;direction:ltr;text-align:left}.form input{border-color:#2c4a62;background:#13283a;color:#fff}.form2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jc{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.jc summary{padding:12px;font-weight:700;cursor:pointer}.jg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}.jg .fw{grid-column:1/-1}.jg label,.jc>label{font-size:12px;color:var(--mute);display:block}
+.ji{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;margin-top:4px}textarea.ji{min-height:64px;resize:vertical}
+.ck{margin-top:8px}.ck label{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px 14px;font-size:14px;color:var(--ink)}.ck input{width:20px;height:20px}
+.pos{color:var(--ok)}.neg{color:#d5483f}.tr{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:6px;gap:6px;font-size:13px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="f" accept="image/*" multiple hidden>
+<input type="file" id="ft" accept=".csv,.txt,text/csv,text/plain" hidden>
+<input type="file" id="fs" accept="image/*" multiple hidden>
+<script>
+const MN=['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
+const WD=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const WS=['ش','ی','د','س','چ','پ','ج'];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const pad=n=>String(n).padStart(2,'0');
+const K=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
+const now=new Date(), TODAY=K(now.getFullYear(),now.getMonth(),now.getDate());
+let db=null, mem=new Map(), view='cal', trades=[], tv=null, res={}, pk=null, meta={}, jr={}, all=[], cfg={bal:0,spr:3,pip:0.1,unit:100,lot:0.1,sy:'XAUUSD'}, cy=now.getFullYear(), cm=now.getMonth(), sel=TODAY, imgs={}, counts={}, viewer=null, pend=null, delAsk=false, toastT;
+
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('trade-journal',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+const rq=(mode,fn)=>new Promise(r=>{try{const q=fn(db.transaction('i',mode).objectStore('i'));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const dbGet=k=>db?rq('readonly',s=>s.get(k)):Promise.resolve(mem.get(k));
+const dbKeys=()=>db?rq('readonly',s=>s.getAllKeys()).then(x=>x||[]):Promise.resolve([...mem.keys()]);
+const dbDel=k=>db?rq('readwrite',s=>s.delete(k)):(mem.delete(k),Promise.resolve());
+const dbPut=(k,v)=>db?new Promise(r=>{try{const t=db.transaction('i','readwrite');t.objectStore('i').put(v,k);t.oncomplete=()=>r(true);t.onerror=t.onabort=()=>r(false)}catch(e){r(false)}}):(mem.set(k,v),Promise.resolve(true));
+
+function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>rej(new Error('bad'));im.src=u})}
+function toast(t){clearTimeout(toastT);document.querySelectorAll('.toast').forEach(e=>e.remove());const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);toastT=setTimeout(()=>e.remove(),2600)}
+
+async function loadCounts(){counts={};for(const k of await dbKeys()){const q=String(k);if(q.startsWith('_j|')){const d=q.split('|')[1],o=counts[d]||(counts[d]={c:0,j:false});o.j=true;continue}if(q.startsWith('_r|')){const d=q.split('|')[1],v=await dbGet(q),o=counts[d]||(counts[d]={c:0,j:false});if(v==='w')o.w=(o.w||0)+1;else if(v==='l')o.l=(o.l||0)+1;continue}if(q[0]==='_')continue;const[d,s]=q.split('|');const o=counts[d]||(counts[d]={c:0,j:false});s==='j'?o.j=true:o.c++}}
+async function loadDay(){imgs={};res={};meta={};jr=(await dbGet('_j|'+sel))||{};for(const s of [1,2,3,4,5,6,7,8,9,10,'j']){const v=await dbGet(sel+'|'+s);if(v){imgs[s]=v;const r=await dbGet('_r|'+sel+'|'+s);if(r)res[s]=r;const mm=await dbGet('_m|'+sel+'|'+s);if(mm)meta[s]=mm}}}
+const dd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>{const o=dd(s);return WD[(o.getDay()+1)%7]+' '+fa(o.getDate())+' '+MN[o.getMonth()]+' '+fa(o.getFullYear())};
+
+function render(){
+  const a=document.getElementById('app');
+  let h='<div class="top"><small>بسم الله الرحمن الرحيم</small><h1>معاملات امیر محمدی</h1></div>';
+  h+='<div class="tabs"><button data-a="tab" data-v="cal" class="'+(view!=='stats'?'on':'')+'">تقویم</button><button data-a="tab" data-v="stats" class="'+(view==='stats'?'on':'')+'">آمار معاملات</button></div>';
+  if(view==='stats'){h+=statsView()}else if(view==='cal'){
+    const first=new Date(cy,cm,1),off=(first.getDay()+1)%7,dim=new Date(cy,cm+1,0).getDate();
+    h+='<div class="bar"><button class="ib" data-a="pm" aria-label="ماه قبل">›</button><h2>'+MN[cm]+' '+fa(cy)+'</h2><button class="ib" data-a="nm" aria-label="ماه بعد">‹</button></div>';
+    h+='<div class="cal">'+WS.map(w=>'<div class="wd">'+w+'</div>').join('');
+    for(let i=0;i<off;i++)h+='<div class="d e"></div>';
+    let days=0;
+    for(let d=1;d<=dim;d++){const k=K(cy,cm,d),o=counts[k];if(o)days++;
+      h+='<button class="d'+(k===TODAY?' t':'')+(o?' has':'')+'" data-a="day" data-k="'+k+'"><span>'+fa(d)+'</span><i>'+(o&&(o.w||o.l)?'<span class="pos">'+(o.w||0)+'✓</span> <span class="neg">'+(o.l||0)+'✗</span>':(o&&o.c?fa(o.c)+' چارت':''))+'</i>'+(o&&o.j?'<b class="j">ژورنال ✓</b>':'')+'</button>'}
+    h+='</div><div class="sum">'+fa(days)+' روز ثبت‌شده در این ماه</div>'+winCards()+'<div style="text-align:center"><button class="pill" data-a="today">امروز</button></div>';
+  }else{
+    h+='<div class="bar"><button class="ib" data-a="nd" aria-label="روز بعد">›</button><h2>'+fmt(sel)+(sel===TODAY?'<br><small style="color:var(--acc);font-weight:600;font-size:12px">امروز</small>':'')+'</h2><button class="ib" data-a="pd" aria-label="روز قبل">‹</button></div>';
+    {const rv=Object.values(res),w=rv.filter(x=>x==='w').length,l=rv.filter(x=>x==='l').length;h+='<div class="sum" style="margin:4px 0 0">امروز: <b class="pos">'+w+' سود</b> · <b class="neg">'+l+' ضرر</b>'+(w+l?' · وین‌ریت '+Math.round(w/(w+l)*100)+'%':'')+dn()+'</div>'}
+    h+='<div class="sec">عکس چارت معاملات (تا ۱۰ عدد)</div><div class="grid">';
+    for(let s=1;s<=10;s++)h+=tile(s);
+    h+='</div>'+journalForm()+'<div class="sec">عکس صفحه‌ی کاغذی (اختیاری)</div><div class="grid">'+tile('j')+'</div>';
+    h+='<div style="text-align:center;margin-top:18px"><button class="pill" data-a="back">بازگشت به تقویم</button></div>';
+  }
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
+  h+='<div class="note">عکس‌ها فقط روی همین دستگاه ذخیره می‌شوند.'+(ios?'<br>برای اینکه سافاری عکس‌ها را پاک نکند: دکمه‌ی اشتراک‌گذاری (Share) ← Add to Home Screen و از آیکون برنامه وارد شو.':'')+'</div>';
+  if(viewer!==null&&imgs[viewer]){const m=meta[viewer],r=res[viewer],q=m&&r?pnl(m,r):null,
+    inf=m?(m.sy||'XAUUSD')+' · E '+m.e+' · SL '+m.sl+' · TP '+m.tp+' · '+m.l+' lot'+(q?'<br><b class="'+(q.net>=0?'pos':'neg')+'">'+(r==='w'?'سود':'ضرر')+': '+f2(q.net)+'$'+(q.r!=null?' ('+f2(q.r)+'R)':'')+'</b> · RR '+f2(q.rr):''):'اعداد معامله وارد نشده؛ «ویرایش» را بزن';
+    h+='<div class="ov"><div class="im"><img src="'+imgs[viewer]+'" alt=""></div>'+(viewer!=='j'?'<div style="color:#e6eef4;text-align:center;padding:6px;font-size:13px;background:#0b1721">'+inf+'</div>':'')+'<div class="acts">'+(viewer!=='j'?'<button data-a="rw" style="'+(r==='w'?'background:#1f8a5b;':'')+'">سود (TP)</button><button data-a="rl" style="'+(r==='l'?'background:#b4473f;':'')+'">ضرر (SL)</button><button data-a="ed">ویرایش اعداد</button>':'')+'<button data-a="rep">تعویض</button><button class="dng" data-a="del">'+(delAsk?'مطمئنی؟ حذف':'حذف')+'</button><button data-a="close">بستن</button></div></div>'}
+  if(tv)h+='<div class="ov"><div class="im" style="flex-direction:column;gap:12px;align-items:center">'+(tv.o?'<div style="color:#fff">ورود</div><img src="'+tv.o+'" alt="">':'')+(tv.c?'<div style="color:#fff">خروج</div><img src="'+tv.c+'" alt="">':'')+(!tv.o&&!tv.c?'<div style="color:#fff">عکسی برای این معامله وارد نشده است</div>':'')+'</div><div class="acts"><button data-a="tclose">بستن</button></div></div>';
+  if(pk){const m=pk.m||{},f=(l,i,v)=>'<label>'+l+'<input id="'+i+'" inputmode="decimal" value="'+(v==null?'':v)+'"></label>';
+    h+='<div class="ov"><div class="im" style="flex:none;height:30vh"><img src="'+pk.src+'" alt="" style="max-height:28vh;width:auto;max-width:100%;object-fit:contain"></div><div style="color:#fff;text-align:center;padding:6px;background:#0b1721;font-size:13px">'+(pk.n?'عکس '+pk.i+' از '+pk.n+' — ':'')+'اعداد معامله را بنویس</div><div class="form"><label class="fw">نماد<select id="fsy" onchange="document.getElementById(\'fsp\').value=(cfg.sprs&&cfg.sprs[this.value])??cfg.spr">'+GR.map(g=>'<optgroup label="'+g[0]+'">'+g[1].map(k=>'<option value="'+k+'"'+(k===(m.sy||cfg.sy||'XAUUSD')?' selected':'')+'>'+SYM[k].n+'</option>').join('')+'</optgroup>').join('')+'</select></label>'+f('قیمت ورود','fe',m.e)+f('حجم (لات)','flt',m.l==null?cfg.lot:m.l)+f('حد ضرر (SL)','fsl',m.sl)+f('حد سود (TP)','ftp',m.tp)+f('اسپرد (پیپ / پوینت)','fsp',m.sp!=null?m.sp:((cfg.sprs&&cfg.sprs[m.sy||cfg.sy||'XAUUSD'])??cfg.spr))+'</div><div class="acts"><button data-a="pw" style="background:#1f8a5b">ذخیره</button><button data-a="ps">بعداً پر می‌کنم</button></div></div>'}
+  a.innerHTML=h;
+}
+function tile(s){
+  const j=s==='j',im=imgs[s];
+  return '<button class="tile'+(j?' jt':'')+(im?' f':'')+'" data-a="'+(im?'view':'add')+'" data-s="'+s+'">'+(im?'<img src="'+im+'" alt="">':(j?'<span><div class="pl">+</div>اسکن یا عکس صفحه ژورنال<br>را از روی کاغذ بارگذاری کن</span>':'<span class="pl">+</span>'))+(j?'':'<span class="n">'+fa(s)+'</span>')+(im&&res[s]?'<span class="bd '+(res[s]==='w'?'w':'l')+'">'+(res[s]==='w'?'سود':'ضرر')+'</span>':'')+'</button>';
+}
+
+document.getElementById('app').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='pm'||a==='nm'){cm+=a==='pm'?-1:1;if(cm<0){cm=11;cy--}if(cm>11){cm=0;cy++}render()}
+  else if(a==='today'){cy=now.getFullYear();cm=now.getMonth();render()}
+  else if(a==='day'){sel=b.dataset.k;view='day';await loadDay();render();scrollTo(0,0)}
+  else if(a==='back'){view='cal';await loadCounts();render()}
+  else if(a==='pd'||a==='nd'){const o=dd(sel);o.setDate(o.getDate()+(a==='pd'?-1:1));sel=K(o.getFullYear(),o.getMonth(),o.getDate());await loadDay();render()}
+  else if(a==='add'){pend=b.dataset.s==='j'?'j':+b.dataset.s;fi.value='';fi.click()}
+  else if(a==='view'){viewer=b.dataset.s==='j'?'j':+b.dataset.s;delAsk=false;render()}
+  else if(a==='close'){viewer=null;delAsk=false;render()}
+  else if(a==='rep'){pend=viewer;fi.value='';fi.click()}
+  else if(a==='del'){if(!delAsk){delAsk=true;render();return}await dbDel(sel+'|'+viewer);await dbDel('_r|'+sel+'|'+viewer);await dbDel('_m|'+sel+'|'+viewer);delete imgs[viewer];delete res[viewer];delete meta[viewer];viewer=null;delAsk=false;render();toast('عکس حذف شد')}
+  else if(a==='tab'){view=b.dataset.v;if(view==='stats'){trades=(await dbGet('_trades'))||[];await loadAll()}else await loadCounts();render()}
+  else if(a==='imp'){ft.click()}
+  else if(a==='impi'){fs.click()}
+  else if(a==='tr'){const k=b.dataset.k;tv={k,o:await dbGet('_s|'+k+'|open'),c:await dbGet('_s|'+k+'|close')};render()}
+  else if(a==='tclose'){tv=null;render()}
+  else if(a==='rw'||a==='rl'){res[viewer]=a==='rw'?'w':'l';await dbPut('_r|'+sel+'|'+viewer,res[viewer]);render()}
+  else if(a==='jauto'){const d=jDerive();let n=0;for(const k in d){const el=document.querySelector('[data-j="'+k+'"]');if(el&&!el.value){el.value=d[k];n++}}await saveJ();toast(n?n+' مورد پر شد':'چیزی برای پر کردن نبود')}
+  else if(a==='ed'){const s=viewer,m=await ask(imgs[s],0,0,meta[s]);if(m)await putMeta(s,m);render()}
+  else if(a==='pw'||a==='ps'){const r=pk&&pk.done;let m=null;if(a==='pw'){const g=i=>num(document.getElementById(i).value);m={e:g('fe'),sl:g('fsl'),tp:g('ftp'),l:g('flt'),sp:g('fsp'),sy:document.getElementById('fsy').value};if([m.e,m.sl,m.tp,m.l,m.sp].some(isNaN)||m.l<=0||m.sp<0){toast('هر چهار عدد را درست وارد کن');return}}pk=null;render();r&&r(m)}
+  else if(a==='cfg'){const g=i=>num(document.getElementById(i).value),n={bal:g('c1')||0,spr:g('c2'),pip:g('c3'),unit:g('c4'),lot:cfg.lot};if([n.spr,n.pip,n.unit].some(isNaN)){toast('اعداد نامعتبر است');return}cfg=n;await dbPut('_cfg',cfg);await loadAll();render();toast('تنظیمات ذخیره شد')}
+});
+const fi=document.getElementById('f');
+fi.addEventListener('change',async()=>{
+  const files=[...fi.files];if(!files.length)return;
+  try{
+    if(pend==='j'||viewer!==null){const s=pend;const v=await shrink(files[0],s==='j'?2200:1600);if(!(await dbPut(sel+'|'+s,v)))throw 0;imgs[s]=v;if(s!=='j'){viewer=null;await putMeta(s,await ask(v,1,1))}}
+    else{let s=pend,n=0;for(const f of files){while(s<=10&&imgs[s]&&s!==pend)s++;if(s>10){toast('فقط ۱۰ جای چارت وجود دارد');break}const v=await shrink(f,1600);if(!(await dbPut(sel+'|'+s,v)))throw 0;imgs[s]=v;await putMeta(s,await ask(v,n+1,files.length));n++;s++}}
+    viewer=null;render();toast('عکس ذخیره شد')
+  }catch(err){toast('ذخیره نشد. فضای مرورگر پر است یا فایل تصویر نیست.')}
+});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function journalForm(){
+  const v=id=>jr[id]==null?'':jr[id];
+  const I=(id,l,t)=>'<label>'+l+'<input class="ji" data-j="'+id+'" value="'+esc(v(id))+'"'+(t?' inputmode="'+t+'"':'')+'></label>';
+  const T=(id,l)=>'<label class="fw">'+l+'<textarea class="ji" data-j="'+id+'" rows="2">'+esc(v(id))+'</textarea></label>';
+  const S=(id,l,o)=>'<label>'+l+'<select class="ji" data-j="'+id+'"><option value=""></option>'+o.map(x=>'<option'+(v(id)===x?' selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+  const C=(id,l)=>'<label><input type="checkbox" data-j="'+id+'"'+(jr[id]?' checked':'')+'>'+l+'</label>';
+  let t='';
+  for(let i=1;i<=10;i++){const p='t'+i+'_',has=meta[i]||res[i]||Object.keys(jr).some(k=>k.startsWith(p));
+    t+='<details class="jc"'+(has?' open':'')+'><summary>معامله '+fa(i)+(res[i]?' — '+(res[i]==='w'?'سود':'ضرر'):'')+'</summary><div class="jg">'+I(p+'sy','نماد')+I(p+'tm','زمان ورود')+I(p+'lot','حجم','decimal')+I(p+'rk','درصد ریسک','decimal')+S(p+'dir','جهت معامله',['خرید','فروش'])+I(p+'st','استراتژی')+S(p+'res','نتیجه TP/SL',['TP','SL','BE'])+I(p+'pl','مقدار سود / ضرر','decimal')+T(p+'en','دلیل ورود')+T(p+'ex','دلیل خروج')+T(p+'nt','توضیحات')+'</div></details>'}
+  return '<div class="sec">ژورنال امروز</div><div class="jc" style="padding:12px"><b>سشن</b><div class="ck">'+C('ses_a','آسیا')+C('ses_l','لندن')+C('ses_n','نیویورک')+C('ses_o','همپوشانی لندن و نیویورک')+'</div></div>'
+   +'<div style="margin:8px 0"><button class="pill" data-a="jauto">پر کردن خودکار از چارت‌ها</button></div>'+t
+   +'<div class="sec">خلاصه‌ی روز</div><div class="jc"><div class="jg" style="padding-top:12px">'+I('sum_w','تعداد معاملات سودده','numeric')+I('sum_l','تعداد معاملات ضررده','numeric')+I('sum_rr','مجموع ریوارد')+I('sum_net','سود / ضرر خالص','decimal')+S('adh','امروز پایبند استراتژیم بودم؟',['بله','خیر'])+S('plan','طبق پلن عمل کردم؟',['بله','خیر'])+S('slr','حد ضرر را رعایت کردم؟',['بله','خیر'])+T('adhn','توضیحات')+'</div></div>'
+   +'<div class="jc" style="padding:12px"><b>وضعیت ذهنی</b><div class="ck">'+C('m_calm','آرامش')+C('m_fear','ترس')+C('m_greed','طمع')+C('m_rush','عجله')+C('m_anx','اضطراب')+'</div></div>'
+   +'<div class="jc"><div class="jg" style="padding-top:12px">'+T('str','نقطه قوت امروز')+T('weak','نقطه ضعف امروز')+T('lesson','درسی که امروز گرفتم')+T('note','یادداشت امروز')+'</div></div>'}
+function jDerive(){const d={};let w=0,l=0,rs=0,net=0;
+  for(let i=1;i<=10;i++){const m=meta[i],r=res[i],p='t'+i+'_';if(!m&&!r)continue;
+    if(m){d[p+'sy']=m.sy||'XAUUSD';d[p+'lot']=m.l;d[p+'dir']=m.tp>m.e?'خرید':'فروش';const risk=Math.abs(m.e-m.sl)*spec(m).unit*m.l;if(cfg.bal>0&&risk>0)d[p+'rk']=(risk/cfg.bal*100).toFixed(2)}
+    if(r){d[p+'res']=r==='w'?'TP':'SL';if(r==='w')w++;else l++;if(m){const q=pnl(m,r);d[p+'pl']=q.net.toFixed(2);net+=q.net;if(q.r!=null)rs+=q.r}}}
+  d.sum_w=w;d.sum_l=l;d.sum_rr=rs.toFixed(2)+'R';d.sum_net=net.toFixed(2);return d}
+let jt;
+async function saveJ(){if(view!=='day')return;const o={};document.querySelectorAll('[data-j]').forEach(x=>{const k=x.dataset.j;if(x.type==='checkbox'){if(x.checked)o[k]=true}else if(x.value)o[k]=x.value});jr=o;if(Object.keys(o).length)await dbPut('_j|'+sel,o);else await dbDel('_j|'+sel)}
+document.getElementById('app').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.j!=null)saveJ()});
+document.getElementById('app').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.j!=null){clearTimeout(jt);jt=setTimeout(saveJ,700)}});
+const num=s=>parseFloat(String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,]/g,'.'));
+const ask=(src,i,n,m)=>new Promise(r=>{pk={src,i,n,m,done:r};render()});
+async function putMeta(s,m){if(!m)return;meta[s]=m;await dbPut('_m|'+sel+'|'+s,m);cfg.lot=m.l;cfg.sy=m.sy;(cfg.sprs=cfg.sprs||{})[m.sy]=m.sp;await dbPut('_cfg',cfg)}
+const P=(n,pip,unit,inv)=>({n,pip,unit,inv});
+const SYM={XAUUSD:P('طلا (XAUUSD)',.1,100),XAGUSD:P('نقره (XAGUSD)',.01,5000),EURUSD:P('EURUSD',.0001,100000),GBPUSD:P('GBPUSD',.0001,100000),AUDUSD:P('AUDUSD',.0001,100000),NZDUSD:P('NZDUSD',.0001,100000),USDJPY:P('USDJPY',.01,100000,1),USDCHF:P('USDCHF',.0001,100000,1),USDCAD:P('USDCAD',.0001,100000,1),NAS100:P('نزدک (NAS100)',1,1),US30:P('داوجونز (US30)',1,1),DAX40:P('داکس آلمان (DAX40)',1,1),STOCK:P('سهام (هر لات = ۱ سهم)',.01,1),OTHER:{n:'سایر (از تنظیمات)'}};
+const GR=[['طلا و نقره',['XAUUSD','XAGUSD']],['جفت‌ارزها',['EURUSD','GBPUSD','AUDUSD','NZDUSD','USDJPY','USDCHF','USDCAD']],['شاخص‌ها',['NAS100','US30','DAX40']],['سهام',['STOCK']],['دیگر',['OTHER']]];
+function spec(m){const s=SYM[m.sy||'XAUUSD'];return(!s||!s.pip)?{pip:cfg.pip,unit:cfg.unit}:{pip:s.pip,unit:s.inv?s.unit/m.e:s.unit}}
+function pnl(m,r){const x=r==='w'?m.tp:m.sl,dir=m.tp>m.e?1:-1,q=spec(m),u=q.unit*m.l,sp=(m.sp!=null?m.sp:cfg.spr)*q.pip*u,risk=Math.abs(m.e-m.sl)*u,net=(x-m.e)*dir*u-sp;return{net,r:risk>0?net/risk:null,rr:risk>0?Math.abs(m.tp-m.e)*u/risk:null}}
+function dn(){let t=0,k=0;for(const s in res)if(meta[s]){t+=pnl(meta[s],res[s]).net;k++}return k?' · <b class="'+(t>=0?'pos':'neg')+'" style="direction:ltr;display:inline-block">'+f2(t)+'$</b>':''}
+async function loadAll(){all=[];for(const k of await dbKeys()){const q=String(k);if(!q.startsWith('_m|'))continue;const[,d,s]=q.split('|');all.push({d,s:+s,m:await dbGet(q),r:await dbGet('_r|'+d+'|'+s)})}all.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.s-b.s)}
+function myStats(){
+  const inp=(id,l,v)=>'<label>'+l+'<input class="si" id="'+id+'" inputmode="decimal" value="'+v+'"></label>';
+  let h='<div class="sec">تنظیمات حساب</div><div class="form2">'+inp('c1','موجودی اولیه ($)',cfg.bal||'')+inp('c2','اسپرد پیش‌فرض (پیپ / پوینت)',cfg.spr)+inp('c3','اندازه‌ی ۱ پیپ (فقط نماد «سایر»)',cfg.pip)+inp('c4','ارزش ۱ واحد قیمت برای ۱ لات (فقط «سایر»)',cfg.unit)+'</div><div style="margin:8px 0;text-align:center"><button class="pill" data-a="cfg">ذخیره‌ی تنظیمات</button></div><div class="sum" style="margin:0 0 8px;font-size:12px">شاخص‌ها: هر لات = ۱ دلار به ازای هر پوینت (داکس به یورو تبدیل نمی‌شود). سهام: هر لات = ۱ سهم. اسپرد هر معامله را در فرم می‌نویسی.</div>';
+  const D=all.filter(x=>x.r&&x.m).map(x=>({...x,p:pnl(x.m,x.r)}));
+  if(!D.length)return h+'<div class="sum">هنوز معامله‌ای با اعداد و نتیجه ثبت نشده است.</div>';
+  const sm=a=>a.reduce((x,y)=>x+y,0),st=cfg.bal,gp=sm(D.filter(x=>x.p.net>0).map(x=>x.p.net)),gl=Math.abs(sm(D.filter(x=>x.p.net<=0).map(x=>x.p.net))),net=sm(D.map(x=>x.p.net)),wn=D.filter(x=>x.r==='w').length;
+  let bal=st,pk2=st,md=0,mp=0;const pts=[st];for(const x of D){bal+=x.p.net;pts.push(bal);pk2=Math.max(pk2,bal);md=Math.max(md,pk2-bal);if(pk2>0)mp=Math.max(mp,(pk2-bal)/pk2*100)}
+  const R=D.map(x=>x.p.r).filter(x=>x!=null),RR=all.filter(x=>x.m).map(x=>pnl(x.m,'w').rr).filter(x=>x!=null);
+  const days={};for(const x of D)days[x.d]=(days[x.d]||0)+x.p.net;
+  let b=st;const dg=[];for(const d of Object.keys(days).sort()){if(b>0)dg.push(days[d]/b*100);b+=days[d]}
+  const mk=TODAY.slice(0,7);let b0=st,mn=0;for(const x of D){if(x.d<mk+'-01')b0+=x.p.net;else mn+=x.p.net}
+  const g=(v,k)=>v==null||!isFinite(v)?'—':f2(v)+(k||'');
+  const c=(l,v,k)=>'<div class="cd"><small>'+l+'</small><b class="'+(k||'')+'">'+v+'</b></div>',cs=v=>v>=0?'pos':'neg';
+  h+='<div class="sec">آمار از معامله‌های ثبت‌شده</div><div class="cards">'+c('سود / ضرر خالص',f2(net)+'$',cs(net))+c('موجودی فعلی',st?f2(bal)+'$':'—')+c('رشد حساب',st?g(net/st*100,'%'):'—',cs(net))+c('وین‌ریت',g(wn/D.length*100,'%'))+c('پروفیت فاکتور',gl?g(gp/gl):'—')+c('حداکثر دراودان',st?g(mp,'%'):f2(md)+'$','neg')+c('میانگین R',R.length?g(sm(R)/R.length,'R'):'—')+c('میانگین ریوارد (RR)',RR.length?g(sm(RR)/RR.length):'—')+c('ریکاوری فاکتور',md?g(net/md):'—')+c('تعداد معاملات',D.length)+c('میانگین رشد روزانه',dg.length?g(sm(dg)/dg.length,'%'):'—')+c('رشد این ماه',b0>0?g(mn/b0*100,'%'):'—',cs(mn))+'</div>';
+  const mnn=Math.min(...pts),mxx=Math.max(...pts),d=pts.map((v,i)=>(i/(pts.length-1||1)*300).toFixed(1)+','+(108-(v-mnn)/((mxx-mnn)||1)*104).toFixed(1)).join(' ');
+  return h+'<div class="sec">نمودار رشد موجودی</div><svg viewBox="0 0 300 110" preserveAspectRatio="none" style="direction:ltr;width:100%;height:130px;background:var(--card);border:1px solid var(--line);border-radius:12px"><polyline points="'+d+'" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
+
+async function putRes(s,r){if(r){res[s]=r;await dbPut('_r|'+sel+'|'+s,r)}else{delete res[s];await dbDel('_r|'+sel+'|'+s)}}
+function tally(pre){let w=0,l=0;for(const d in counts)if(d.startsWith(pre)){w+=counts[d].w||0;l+=counts[d].l||0}return{w,l,r:w+l?w/(w+l)*100:null}}
+function winCards(){const m=tally(cy+'-'+pad(cm+1)),a=tally(''),c=(t,v,k)=>'<div class="cd"><small>'+t+'</small><b class="'+(k||'')+'">'+v+'</b></div>',pr=x=>x.r==null?'—':Math.round(x.r)+'%',cl=x=>x.r==null?'':x.r>=50?'pos':'neg';
+  return '<div class="cards">'+c('سود / ضرر این ماه',m.w+' / '+m.l)+c('وین‌ریت این ماه',pr(m),cl(m))+c('سود / ضرر کل',a.w+' / '+a.l)+c('وین‌ریت کل',pr(a),cl(a))+'</div>'}
+const f2=(n,d=2)=>(n==null||!isFinite(n))?'—':Number(n).toFixed(d);
+function calc(t){
+  t=[...t].sort((a,b)=>a.ct<b.ct?-1:1);
+  const sm=a=>a.reduce((x,y)=>x+y,0),w=t.filter(x=>x.p>0),l=t.filter(x=>x.p<0);
+  const gp=sm(w.map(x=>x.p)),gl=Math.abs(sm(l.map(x=>x.p))),net=sm(t.map(x=>x.p)),st=t[0].bal-t[0].p;
+  let pk=st,mp=0,md=0;for(const x of t){pk=Math.max(pk,x.bal);md=Math.max(md,pk-x.bal);mp=Math.max(mp,(pk-x.bal)/pk*100)}
+  const rs=t.filter(x=>x.r>0).map(x=>x.p/x.r);
+  return{t,n:t.length,win:w.length/t.length*100,pf:gl?gp/gl:null,net,gr:net/st*100,fin:t[t.length-1].bal,dd:mp,rec:md?net/md:null,ar:rs.length?sm(rs)/rs.length:null,st,wn:w.length,ln:l.length}
+}
+function statsView(){
+  let h=myStats()+'<div class="sec">وارد کردن اطلاعات از اکسپرت (اختیاری)</div><div class="grid"><button class="pill" data-a="imp">فایل trades_log.csv</button><button class="pill" data-a="impi">عکس‌های اسکرین‌شات</button></div>';
+  if(!trades.length)return h+'<div class="sum">هنوز معامله‌ای وارد نشده است.</div>';
+  const S=calc(trades),c=(l,v,k)=>'<div class="cd"><small>'+l+'</small><b class="'+(k||'')+'">'+v+'</b></div>';
+  h+='<div class="sec">خلاصه</div><div class="cards">'+c('سود خالص',f2(S.net),S.net>=0?'pos':'neg')+c('رشد حساب',f2(S.gr)+'%',S.gr>=0?'pos':'neg')+c('تعداد معاملات',S.n)+c('وین‌ریت',f2(S.win,1)+'%')+c('پروفیت فاکتور',f2(S.pf))+c('حداکثر دراودان',f2(S.dd)+'%','neg')+c('میانگین R',S.ar==null?'—':f2(S.ar)+'R')+c('ریکاوری فاکتور',f2(S.rec))+c('موجودی نهایی',f2(S.fin))+c('سودده / ضررده',S.wn+' / '+S.ln)+'</div>';
+  const pts=[S.st,...S.t.map(x=>x.bal)],mn=Math.min(...pts),mx=Math.max(...pts);
+  const d=pts.map((v,i)=>(i/(pts.length-1||1)*300).toFixed(1)+','+(108-(v-mn)/((mx-mn)||1)*104).toFixed(1)).join(' ');
+  h+='<div class="sec">نمودار رشد موجودی</div><svg viewBox="0 0 300 110" preserveAspectRatio="none" style="direction:ltr;width:100%;height:130px;background:var(--card);border:1px solid var(--line);border-radius:12px"><polyline points="'+d+'" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+  h+='<div class="sec">معاملات (برای دیدن عکس‌ها بزن)</div>';
+  [...S.t].reverse().forEach(x=>{h+='<button class="tr" data-a="tr" data-k="'+x.k+'"><span>'+x.s+' '+(x.ty==='buy'?'خرید':'فروش')+'</span><span>'+x.ct.slice(0,10)+'</span><b class="'+(x.p>=0?'pos':'neg')+'" style="direction:ltr">'+f2(x.p)+(x.r>0?' ('+f2(x.p/x.r)+'R)':'')+'</b></button>'});
+  return h;
+}
+const ft=document.getElementById('ft'),fs=document.getElementById('fs');
+ft.addEventListener('change',async()=>{
+  const f=ft.files[0];if(!f)return;
+  try{const L=(await f.text()).replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).slice(1),m=new Map(trades.map(x=>[x.k,x]));let n=0;
+    for(const ln of L){const c=ln.split(',');if(c.length<11)continue;const p=parseFloat(c[9]),bal=parseFloat(c[10]);if(isNaN(p)||isNaN(bal))continue;if(!m.has(c[0]))n++;m.set(c[0],{k:c[0],s:c[1],ty:c[2],v:c[3],ot:c[4],ct:c[5],r:parseFloat(c[8])||0,p,bal})}
+    trades=[...m.values()];await dbPut('_trades',trades);render();toast(n+' معامله‌ی جدید وارد شد')}
+  catch(e){toast('خواندن فایل ناموفق بود')}ft.value=''
+});
+fs.addEventListener('change',async()=>{
+  let n=0;for(const f of fs.files){const m=/^(\d+)_(open|close)/i.exec(f.name);if(!m)continue;try{if(await dbPut('_s|'+m[1]+'|'+m[2].toLowerCase(),await shrink(f,1600)))n++}catch(e){}}
+  fs.value='';toast(n+' عکس وارد شد')
+});
+(function(){const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#0f2a3d';x.fillRect(0,0,180,180);x.strokeStyle='#4cb3d6';x.lineWidth=12;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(30,125);x.lineTo(70,85);x.lineTo(100,105);x.lineTo(150,50);x.stroke();const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)})();
+(async()=>{db=await openDB();Object.assign(cfg,(await dbGet('_cfg'))||{});await loadCounts();render();if(!db)toast('ذخیره‌سازی دائمی در این مرورگر در دسترس نیست؛ عکس‌ها با بستن صفحه پاک می‌شوند.')})();
+</script>
+</body>
+</html>
